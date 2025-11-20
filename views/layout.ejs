@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Correct path for favicon and CSS -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.png">
+    <link rel="stylesheet" href="/public/layout.css">
+
+    <title><%= title || 'Repository App' %></title>
+</head>
+<body>
+    <nav>
+        <a href="/home">Home</a> |
+        <a href="/dashboard">Dashboard</a> | 
+        <a href="/profile">Profile</a> | 
+        <a href="/repo/search">Search</a>
+    </nav>
+
+   <div id="chat-container">
+        <div id="chat-messages"></div>
+        <form id="chat-form">
+            <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+
+    <script src="/public/layoutscripts.js"></script>
+</body>
+</html>

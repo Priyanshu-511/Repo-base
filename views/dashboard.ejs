@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/public/favicon.png">
+    <link rel="stylesheet" href="/public/dashboard.css">
+    <title>Dashboard</title>
+</head>
+<body>
+<header class="page-header">
+    <button type="button" class="back-button" id="BackToHome">← Back to Home</button>
+</header>
+
+<h2>Welcome <%= username %>!</h2>
+
+<a href="/repo/create" class="create-repo-link">+ Create New Repository</a>
+
+<div class="search-container" id="searchContainer" style="display: none;">
+    <input 
+        type="text" 
+        class="search-input" 
+        id="repoSearch" 
+        placeholder="Search repositories by name or description..."
+        autocomplete="off"
+    >
+    <span class="search-icon" id="searchIcon">🔍</span>
+    <button class="clear-search" id="clearSearch" title="Clear search">×</button>
+</div>
+
+<div class="search-stats" id="searchStats" style="display: none;"></div>
+<div class="no-results" id="noResults">No repositories match your search criteria.</div>
+
+<h2>Your Repositories:</h2>
+
+<% if (repos && repos.length > 0) { %>
+    <ul>
+        <% repos.forEach(repo => { %>
+            <li>
+                <a href="/repo/view/<%= repo._id %>"><%= repo.name %></a>
+                (<%= repo.description %>)
+            </li>
+        <% }); %>
+    </ul>
+<% } else { %>
+    <p>No repositories yet. Create one above.</p>
+<% } %>
+<script src="/public/homescript.js"></script>
+</body>
+</html>

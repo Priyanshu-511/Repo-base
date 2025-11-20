@@ -1,0 +1,552 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d1117;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #c9d1d9;
+}
+
+/* Header and Navigation Styles */
+header {
+    background-color: #161b22;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #30363d;
+    perspective: 800px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#profile {
+    font-size: 1.5rem;
+    color: #58a6ff;
+    margin-bottom: 0;
+    text-shadow: 0 0 12px rgba(88, 166, 255, 0.6);
+    transform: translateZ(8px);
+    text-align: left;
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+    font-weight: 600;
+}
+
+#profile:hover {
+    transform: translateZ(12px) scale(1.03);
+}
+
+/* Navigation Buttons Container */
+nav form {
+    background: transparent;
+    backdrop-filter: none;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    width: auto;
+    max-width: none;
+    border: none;
+    animation: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    position: static;
+}
+
+nav form:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+nav form::before {
+    display: none;
+}
+
+/* Navigation Buttons */
+nav button {
+    width: auto;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 0;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 8px rgba(35, 134, 54, 0.4);
+    transform: translateZ(0);
+    background: linear-gradient(135deg, #238636, #2ea043);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+nav button:hover {
+    background: linear-gradient(135deg, #2ea043, #3fb950);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(46, 160, 67, 0.6);
+}
+
+nav button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(35, 134, 54, 0.4);
+}
+
+nav button:focus {
+    outline: 2px solid #58a6ff;
+    outline-offset: 2px;
+}
+
+/* Back button specific styles */
+.back-button {
+    background-color: #238636;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease-in-out,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+    box-shadow: 0 4px 8px rgba(35, 134, 54, 0.4);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.back-button:hover {
+    background-color: #2ea043;
+    box-shadow: 0 8px 16px rgba(46, 160, 67, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Main content area */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Page header styles */
+.page-header {
+    background-color: #161b22;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #30363d;
+    perspective: 800px;
+}
+
+/* Heading styles */
+h2 {
+    font-size: 1.8rem;
+    color: #58a6ff;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 12px rgba(88, 166, 255, 0.6);
+    transform: translateZ(8px);
+    text-align: center;
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+h2:hover {
+    transform: translateZ(12px) scale(1.03);
+}
+
+/* Form styles (for content forms, not navigation) */
+.content-form {
+    background: rgba(22, 27, 34, 0.6);
+    backdrop-filter: blur(15px);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4),
+                0 5px 20px rgba(88, 166, 255, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    margin: 2rem auto;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    transform-style: preserve-3d;
+    position: relative;
+    animation: githubGlow 3s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.content-form:hover {
+    transform: translateZ(10px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
+                0 10px 30px rgba(88, 166, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.content-form::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #58a6ff, #79c0ff, #58a6ff);
+    border-radius: 14px;
+    z-index: -1;
+    filter: blur(8px);
+    animation: githubGlowBorder 3s ease-in-out infinite;
+}
+
+/* List styles */
+li {
+    background: #0d1117;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(63, 185, 80, 0.3);
+    color: #3fb950;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-shadow: 0 0 4px rgba(63, 185, 80, 0.4);
+    transform: translateZ(5px);
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(63, 185, 80, 0.15);
+}
+
+li:hover {
+    background: #161b22;
+    color: #2ea043;
+    transform: translateZ(10px) scale(1.01);
+    text-shadow: 0 0 6px rgba(63, 185, 80, 0.6);
+    box-shadow: 0 8px 18px rgba(63, 185, 80, 0.3);
+}
+
+li a {
+    color: #58a6ff;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    text-shadow: 0 0 3px rgba(88, 166, 255, 0.3);
+}
+
+li a:hover {
+    color: #79c0ff;
+    text-shadow: 0 0 5px rgba(88, 166, 255, 0.6);
+    text-decoration: underline;
+}
+
+/* Input styles */
+input[type="text"] {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 2px solid rgba(88, 166, 255, 0.3);
+    border-radius: 8px;
+    background: #161b22;
+    color: #c9d1d9;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2),
+                inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateZ(5px);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(88, 166, 255, 0.5);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    background: #0d1117;
+    border-color: #58a6ff;
+    box-shadow: 0 5px 15px rgba(88, 166, 255, 0.3),
+                0 0 15px rgba(88, 166, 255, 0.2),
+                inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateZ(10px) scale(1.01);
+}
+
+/* General button styles (for content buttons, not navigation) */
+.content-button {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateZ(6px);
+    background: linear-gradient(135deg, #238636, #2ea043);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.content-button:hover {
+    background: linear-gradient(135deg, #2ea043, #3fb950);
+    transform: translateZ(20px) translateY(-3px);
+    box-shadow: 0 10px 25px rgba(35, 134, 54, 0.4),
+                0 4px 12px rgba(88, 166, 255, 0.2);
+}
+
+.content-button:active {
+    transform: translateZ(10px) translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3),
+                0 2px 8px rgba(88, 166, 255, 0.2);
+}
+
+.content-button:focus {
+    outline: 2px solid #58a6ff;
+    outline-offset: 2px;
+}
+
+/* Link styles */
+a.create-repo-link {
+    display: block;
+    width: fit-content;
+    margin: 1rem auto;
+    font-weight: bold;
+    color: #58a6ff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a.create-repo-link:hover {
+    color: #79c0ff;
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 2px solid #58a6ff;
+    outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes githubGlow {
+    0%, 100% {
+        transform: translateZ(0px) scale(1);
+        border-color: rgba(88, 166, 255, 0.3);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4),
+                    0 5px 20px rgba(88, 166, 255, 0.15);
+    }
+    50% {
+        transform: translateZ(8px) scale(1.015);
+        border-color: rgba(88, 166, 255, 0.5);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5),
+                    0 8px 25px rgba(88, 166, 255, 0.3);
+    }
+}
+
+@keyframes githubGlowBorder {
+    0%, 100% {
+        opacity: 0.2;
+        filter: blur(8px);
+    }
+    50% {
+        opacity: 0.35;
+        filter: blur(10px);
+    }
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    nav form {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    nav button {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    #profile {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .content-form {
+        padding: 1.5rem;
+        margin: 1rem;
+        max-width: 90vw;
+    }
+
+    input[type="text"],
+    .content-button {
+        font-size: 0.9rem;
+        padding: 0.8rem;
+    }
+
+    a.create-repo-link {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .content-form, 
+    .content-button, 
+    input, 
+    h2, 
+    .back-button,
+    nav button,
+    #profile {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+    }
+}
+
+/* Search functionality styles - Add these to your dashboard.css */
+
+.search-container {
+    margin: 20px 0;
+    position: relative;
+    text-align: center;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 40px 12px 16px;
+    border: 2px solid rgba(88, 166, 255, 0.3);
+    border-radius: 8px;
+    background: #161b22;
+    color: #c9d1d9;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2),
+                inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateZ(5px);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.search-input::placeholder {
+    color: rgba(88, 166, 255, 0.5);
+}
+
+.search-input:focus {
+    outline: none;
+    background: #0d1117;
+    border-color: #58a6ff;
+    box-shadow: 0 5px 15px rgba(88, 166, 255, 0.3),
+                0 0 15px rgba(88, 166, 255, 0.2),
+                inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateZ(10px) scale(1.01);
+}
+
+.search-icon {
+    position: absolute;
+    right: calc(50% - 188px);
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(88, 166, 255, 0.5);
+    pointer-events: none;
+    font-size: 16px;
+}
+
+.clear-search {
+    position: absolute;
+    right: calc(50% - 188px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(88, 166, 255, 0.7);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: none;
+    transition: color 0.3s ease;
+}
+
+.clear-search:hover {
+    color: #58a6ff;
+}
+
+.repo-item {
+    transition: opacity 0.3s ease;
+}
+
+.repo-item.hidden {
+    display: none;
+}
+
+.no-results {
+    color: rgba(88, 166, 255, 0.7);
+    font-style: italic;
+    padding: 20px 0;
+    display: none;
+    text-align: center;
+    background: rgba(22, 27, 34, 0.3);
+    border-radius: 8px;
+    margin: 10px 0;
+    border: 1px solid rgba(88, 166, 255, 0.2);
+}
+
+.search-stats {
+    color: rgba(88, 166, 255, 0.7);
+    font-size: 14px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+/* Media query adjustments for search on mobile */
+@media (max-width: 600px) {
+    .search-input {
+        max-width: 90%;
+        font-size: 14px;
+        padding: 10px 35px 10px 12px;
+    }
+    
+    .search-icon,
+    .clear-search {
+        right: calc(5% + 12px);
+    }
+}
+
+/* Reduced motion for search elements */
+@media (prefers-reduced-motion: reduce) {
+    .search-input,
+    .repo-item {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

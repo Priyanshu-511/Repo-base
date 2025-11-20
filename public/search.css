@@ -1,0 +1,297 @@
+:root {
+    /* Colors */
+    --primary-color: #58a6ff;
+    --secondary-color: #79c0ff;
+    --bg-dark: #0d1117;
+    --bg-form: rgba(13, 17, 23, 0.5);
+    --button-green: #238636;
+    --button-green-hover: #2ea043;
+    
+    /* Effects */
+    --shadow-glow: 0 5px 15px rgba(88, 166, 255, 0.3);
+    
+    /* Spacing */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    
+    /* Layout */
+    --border-radius: 8px;
+    --max-width: 1200px;
+    --form-width: 400px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-dark);
+    color: #c9d1d9;
+    padding: var(--spacing-md);
+    line-height: 1.5;
+}
+
+header {
+    background-color: #161b22;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #30363d;
+    perspective: 800px;
+    width: 100%;
+    max-width: var(--max-width);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    justify-content: center;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: var(--spacing-sm);
+}
+
+nav a, #BackToHome, #dashboard, #layout {
+    background-color: #238636;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease-in-out,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+    box-shadow: 0 4px 8px rgba(35, 134, 54, 0.4);
+    transform-style: preserve-3d;
+    position: relative;
+    text-align: center;
+}
+
+nav a:hover, #BackToHome:hover, #dashboard:hover, #layout:hover {
+    background-color: #2ea043;
+    box-shadow: 0 8px 16px rgba(46, 160, 67, 0.6);
+    transform: translateY(-2px);
+}
+
+nav a:focus-visible, #BackToHome:focus-visible, #dashboard:focus-visible, #layout:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+nav a.active {
+    background: var(--button-green-hover);
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #c9d1d9;
+    margin: var(--spacing-lg) 0;
+    text-align: center;
+}
+
+form {
+    background: var(--bg-form);
+    backdrop-filter: blur(15px);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: var(--form-width);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+form:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shadow-glow);
+}
+
+@supports not (backdrop-filter: blur(15px)) {
+    form {
+        background: rgba(13, 17, 23, 0.8);
+    }
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 260px;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    border: 2px solid rgba(88, 166, 255, 0.3);
+    border-radius: var(--border-radius);
+    background: var(--bg-form);
+    color: #c9d1d9;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(88, 166, 255, 0.5);
+    text-align: center;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-glow);
+}
+
+button[type="submit"] {
+    background: var(--button-green);
+    width: 100%;
+    max-width: 250px;
+    padding: var(--spacing-md);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    text-align: center;
+}
+
+button[type="submit"]:hover {
+    background: var(--button-green-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(35, 134, 54, 0.4), var(--shadow-glow);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--spacing-lg) 0;
+    width: 100%;
+    max-width: var(--form-width);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+li {
+    background: var(--bg-form);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    color: #c9d1d9;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    text-align: center;
+}
+
+li:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shadow-glow);
+}
+
+li a, a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+li a:hover, a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+.repo-link {
+    display: block;
+    margin: var(--spacing-sm) 0;
+    font-weight: 600;
+    text-align: center;
+}
+
+.repo-description {
+    font-size: 0.9rem;
+    margin: var(--spacing-sm) 0;
+    color: #c9d1d9;
+    text-align: center;
+}
+
+h4, p, .error {
+    color: #c9d1d9;
+    font-size: 1rem;
+    margin: var(--spacing-md) 0;
+    text-align: center;
+}
+
+.error {
+    color: #ff4d4d;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: var(--spacing-sm);
+    }
+
+    header {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        justify-content: center;
+    }
+
+    nav a, #BackToHome, #dashboard, #layout {
+        font-size: 0.9rem;
+        padding: var(--spacing-sm);
+    }
+
+    form {
+        padding: var(--spacing-md);
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    input[type="text"],
+    button[type="submit"] {
+        max-width: 100%;
+        font-size: 0.9rem;
+        padding: var(--spacing-sm);
+        min-height: 44px;
+    }
+
+    li {
+        padding: var(--spacing-sm);
+    }
+
+    .repo-link,
+    .repo-description {
+        font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        transform: none !important;
+    }
+}

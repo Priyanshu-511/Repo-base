@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/public/favicon.png">
+    <link rel="stylesheet" href="/public/profilestyle.css">
+    <title><%= username || 'Guest' %> Profile</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <form action="/logout" method="POST">
+                <button type="button" id="home">Home</button>
+                <button type="submit" id="logout">Logout</button>
+                <button type="button" id="dashboard">Dashboard</button>
+                <button type="button" id="layout">Layout</button>
+                <button type="button" id="profiles">Profile</button>
+                <button type="button" id="search">Search</button>
+                <button type="button" id="users">Users</button>
+            </form>
+        </nav>
+    </header>
+</main>
+    <h1 class="UserDetail">Name: <%= username || 'Guest'  %> </h1>
+    <h2 class="UserDetail">Email: <%= useremail || 'Guest-login'%></h2>
+    <form action="/profile/change-password" method="POST">
+    <h2>Change Password</h2>
+    <div class="password-container">
+        <label for="currentPassword">Current Password:</label>
+        <input type="password" id="currentPassword" name="currentPassword" required>
+        <button type="button" class="password-toggle" title="Show password">👁️</button>
+    </div>
+    <div class="password-container">
+        <label for="newPassword">New Password:</label>
+        <input type="password" id="newPassword" name="newPassword" required>
+        <button type="button" class="password-toggle" title="Show password">👁️</button>
+    </div>
+    <button type="submit">Change Password</button>
+    </form>
+
+    <form action="/profile/delete" method="POST" onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.');">
+        <h2>Delete Account</h2>
+        <button type="submit">Delete Account</button>
+    </form>
+    <script src="/public/homescript.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/style.css">
+    <link rel="icon" type="image/x-icon" href="/public/favicon.png">
+    <title>Signup</title>
+</head>
+<body>
+    <form action="/signup" method="post">
+        <label>RepoBase Signup</label>
+        <label>name</label>
+        <input type="text" name="name" placeholder="write your name" required><br>
+        <label>Date of Birth</label>
+        <input type="date" name="dob" placeholder="Enter your DOB" required><br>
+        <label for="email">email</label>
+        <input type="email" name="email" placeholder="write your email" required><br>
+        <label>password</label>
+        <div class="password-container">
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle" onclick="togglePassword()">👁️</button>
+        </div>
+        <br>
+        <button type="submit">Signup</button>
+        <button type="button" id="login">Login</button>
+    </form>
+    <script src="/public/script.js"></script>
+</body>
+</html>

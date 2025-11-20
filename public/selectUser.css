@@ -1,0 +1,229 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body & Container */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  background-color: #0d1117; /* GitHub dark bg */
+  color: #c9d1d9; /* GitHub text */
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 700px;
+  background: #161b22; /* GitHub dark panel */
+  border-radius: 12px;
+  padding: 2rem;
+  box-sizing: border-box;
+  border: 1px solid #30363d; /* subtle border */
+}
+
+/* Header */
+.page-header {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  justify-content: flex-start;
+}
+
+.page-header button {
+  background-color: #238636; /* GitHub green */
+  border: none;
+  color: #ffffff;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.page-header button:hover {
+  background-color: #2ea043;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  color: #c9d1d9;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-top: 2rem;
+}
+
+/* Search Section */
+.search-section {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid #30363d;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #0d1117;
+  color: #c9d1d9;
+  outline-offset: 2px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: #8b949e;
+}
+
+.search-input:focus {
+  border-color: #58a6ff; /* GitHub blue */
+  outline: none;
+  background-color: #161b22;
+}
+
+.clear-button {
+  background-color: #30363d;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #c9d1d9;
+  transition: background-color 0.2s ease;
+}
+
+.clear-button:hover {
+  background-color: #484f58;
+}
+
+/* User List */
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.user-card {
+  display: block;
+  padding: 0.8rem 1rem;
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #58a6ff;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.user-card:hover {
+  background-color: #21262d;
+}
+
+/* No Data Messages */
+.no-data {
+  text-align: center;
+  color: #8b949e;
+  margin-top: 2rem;
+}
+
+.no-data p {
+  margin-bottom: 1rem;
+}
+
+/* Back Link */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #58a6ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Profile Section */
+.profile-section p {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  color: #c9d1d9;
+}
+
+.repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.repo-item {
+  padding: 0.75rem 1rem;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background-color: #161b22;
+}
+
+.repo-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+  color: #58a6ff;
+}
+
+.repo-description {
+  font-size: 0.95rem;
+  color: #8b949e;
+  margin-bottom: 0.5rem;
+}
+
+.repo-link {
+  font-weight: 600;
+  color: #58a6ff;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.repo-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem;
+    max-width: 100%;
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+  }
+
+  .page-header button {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}

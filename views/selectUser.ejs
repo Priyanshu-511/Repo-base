@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title || 'Select a User' %></title>
+  <link rel="icon" type="image/x-icon" href="/public/favicon.png">
+  <link rel="stylesheet" href="/public/selectUser.css">
+</head>
+<body>
+    <header class="page-header">
+        <nav>
+            <button type="button" class="back-button" id="BackToHome">← Back to Home</button>
+            <button type="button" id="dashboard">← Back to Dashboard</button>
+            <button type="button" id="layout">← Back to Layout</button>
+            <button type="button" id="profile">← Back to Profile</button>
+            <button type="button" id="search">← Back to Search</Search></button>
+            <button type="button" id="users">← Back to Users</button>
+        </nav>
+    </header>
+  <div class="container">
+    <h1><%= title || 'Select a User' %> of RepoBase</h1>
+    
+    <% if (users && users.length > 0) { %>
+      <!-- Search functionality for filtering users -->
+      <div class="search-section">
+        <input type="text" id="userSearch" placeholder="Search users by name or email..." class="search-input">
+        <button type="button" id="clearSearch" class="clear-button">Clear</button>
+      </div>
+      
+      <!-- Display list of users to select from -->
+      <p>Select a user to view their profile:</p>
+      <div class="user-list" id="userList">
+        <% users.forEach(user => { %>
+          <a href="<%= user.profile_url %>" class="user-card" data-name="<%= user.name.toLowerCase() %>" data-email="<%= user.email.toLowerCase() %>">
+            <div>
+              <strong><%= user.name %></strong>
+              <br>
+              <small><%= user.email %></small>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+      
+      <!-- No results message (initially hidden) -->
+      <div id="noResults" class="no-data" style="display: none;">
+        <p>No users found matching your search.</p>
+      </div>
+      
+    <% } else if (profileUser) { %>
+      <!-- Display specific user profile -->
+      <a href="/repo/profile/view/" class="back-link">← Back to User List</a>
+      
+      <div class="profile-section">
+        <h2><%= profileUser.name %>'s Profile</h2>
+        <p><strong>Email:</strong> <%= profileUser.email %></p>
+        <% if (profileUser.age !== null && profileUser.age !== undefined) { %>
+        <p>Age: <%= profileUser.age %> years old</p>
+    <% } else { %>
+        <p>Age: Not specified</p>
+    <% } %>
+
+        <% if (profileUser.dateofbirth) { %>
+          <p><strong>Date of Birth:</strong> <%= profileUser.dateofbirth.toDateString() %></p>
+        <% } %>
+
+        <h3>Public Repositories:</h3>
+        <% if (repositories && repositories.length > 0) { %>
+          <div class="repo-list">
+            <% repositories.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach(repo => { %>
+              <div class="repo-item">
+                <div class="repo-name"><%= repo.name %></div>
+                <div class="repo-description"><%= repo.description || 'No description available' %></div>
+                <a href="<%= repo.html_url %>" class="repo-link">View Repository</a>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="no-data">
+            <p>This user has no public repositories.</p>
+          </div>
+        <% } %>
+      </div>
+      
+    <% } else { %>
+      <!-- No data available -->
+      <div class="no-data">
+        <p>No users or profile data available.</p>
+        <a href="/dashboard">Go to Dashboard</a>
+      </div>
+    <% } %>
+  </div>
+  <script src="/public/selectUser.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/public/favicon.png">
+  <link rel="stylesheet" href="/public/repo.css">
+  <title>
+    <%= repo.name %> Repository
+  </title>
+</head>
+
+<body>
+
+<h1>Repository: <%= repo.name %></h1>
+
+<p><strong>Owner:</strong> <%= repo.owner?.name || 'Unknown' %></p>
+<p><strong>Visibility:</strong> <%= repo.public ? 'Public' : 'Private' %></p>
+<p><strong>Created:</strong> <%= new Date(repo.createdAt).toLocaleDateString() %></p>
+
+<% if (!repo.files || repo.files.length === 0) { %>
+    <p>No files uploaded in this repository.</p>
+<% } else { %>
+    <h3>Files (<%= repo.files.length %>):</h3>
+    <ul>
+    <% repo.files.forEach(file => { %>
+        <li>
+            <a href="/uploads/<%= file %>"><%= file %></a>
+            (<%= file.split('.').pop() %>)
+        </li>
+    <% }); %>
+    </ul>
+
+    <form action="/repo/clone/<%= repo._id %>" method="POST">
+        <button type="submit">Download as ZIP</button>
+    </form>
+    <% if (isOwner) { %>
+        <form action="/repo/delete/<%= repo._id %>" method="POST">
+            <button type="submit">Delete Repository</button>
+        </form>
+    <% } %>
+<% } %>
+
+
+
+            <button type="button" id="copy-link">Copy Link</button>
+
+            <br>
+            <a href="/repo/profile/view/">← Back to Users</a>
+            <a href="/dashboard">← Back to Dashboard</a>
+
+        <script src="/public/homescript.js"></script>
+</body>
+
+</html>

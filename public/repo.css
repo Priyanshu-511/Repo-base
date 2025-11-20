@@ -1,0 +1,210 @@
+/* public/repoView.css - refined GitHub palette & style */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d1117; /* GitHub dark background */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji";
+    color: #c9d1d9; /* GitHub light text */
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #c9d1d9;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    font-weight: 600;
+}
+
+form {
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    padding: 1.5rem 1.75rem;
+    border-radius: 12px;
+    box-shadow:
+        0 8px 24px rgba(1, 4, 9, 0.7),
+        inset 0 0 0 1px #30363d;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 2rem;
+    transition: box-shadow 0.3s ease;
+}
+
+form:hover {
+    box-shadow:
+        0 12px 32px rgba(1, 4, 9, 0.85),
+        inset 0 0 0 1px #58a6ff;
+}
+
+form::before {
+    content: '';
+    position: absolute;
+    top: -3px; left: -3px; right: -3px; bottom: -3px;
+    border-radius: 15px;
+    pointer-events: none;
+    background: linear-gradient(45deg, #238636, #2ea043, #79c0ff, #238636);
+    filter: blur(8px);
+    opacity: 0.15;
+    animation: githubGlowBorder 4s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes githubGlowBorder {
+    0%, 100% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+button {
+    background-color: #238636;
+    border: none;
+    border-radius: 8px;
+    color: #f0f6fc;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgb(35 134 54 / 0.6);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    user-select: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+button#download-zip {
+    background: linear-gradient(135deg, #238636, #2ea043);
+}
+
+button#copy-link {
+    background: linear-gradient(135deg, #57606a, #6e7681);
+    box-shadow: 0 2px 6px rgb(111 114 120 / 0.6);
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+    filter: brightness(0.9);
+}
+
+button:focus {
+    outline: 2px solid #58a6ff;
+    outline-offset: 2px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 2rem;
+    width: 100%;
+}
+
+li {
+    background: #161b22;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    box-shadow: inset 0 0 3px #22272e;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+}
+
+li:hover {
+    background-color: #21262d;
+    box-shadow: 0 2px 10px #58a6ffaa;
+}
+
+li a {
+    color: #58a6ff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+li a:hover,
+li a:focus {
+    color: #79c0ff;
+    text-decoration: underline;
+    outline: none;
+}
+
+a {
+    color: #58a6ff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover,
+a:focus {
+    color: #79c0ff;
+    text-decoration: underline;
+    outline: none;
+}
+
+p {
+    color: #8b949e;
+    font-size: 1rem;
+    margin: 1rem 0;
+    text-align: left;
+}
+
+br {
+    margin: 0.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    form {
+        padding: 1rem 1.25rem;
+    }
+
+    button {
+        font-size: 0.9rem;
+        padding: 0.75rem 1rem;
+    }
+
+    li {
+        padding: 0.75rem 1rem;
+    }
+
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    form, button, li, a {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

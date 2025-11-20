@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/public/favicon.png">
+    <link rel="stylesheet" href="/public/search.css">
+    <title>Search Repositories</title>
+</head>
+<body>
+    <header>
+        <nav class="page-header">
+            <button type="button" id="BackToHome">← Back to Home</button>
+            <button type="button" id="dashboard">← Back to Dashboard</button>
+            <button type="button" id="layout">← Back to Layout</button>
+        </nav>
+    </header>
+
+<h1>Search Repositories and Users of RepoBase</h1>
+
+<form action="/repo/search" method="POST">
+    <input type="text" name="query" value="<%= query %>" placeholder="Search users or repositories">
+    <button type="submit">Search</button>
+</form>
+<br>
+<h2>Users</h2>
+<% if (users && users.length > 0) { %>
+    <ul>
+    <% users.sort((a, b) => {
+            const aActivity = a.latestActivity ? new Date(a.latestActivity) : new Date(0);
+            const bActivity = b.latestActivity ? new Date(b.latestActivity) : new Date(0);
+            return bActivity - aActivity || a.name.localeCompare(b.name);
+        }).forEach(user => { %>
+        <li>
+            <a href="<%= user.profile_url %>"><%= user.name %> (<%= user.email %>)</a>
+        </li>
+    <% }); %>
+    </ul>
+<% } else { %>
+    <p>No users found</p>
+<% } %>
+
+<h2>Repositories</h2>
+<% if (repos && repos.length > 0) { %>
+    <ul>
+    <% repos.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach(repo => { %>
+        <li>
+            <h4>Repository name:</h4>
+            <p><%= repo.name %></p>
+            <br>
+            <h4>Repository description:</h4>
+            <p><%= repo.description %></p>
+            <% if (repo.files && repo.files.length > 0) { %>
+                <form action="/repo/clone/<%= repo._id %>" method="POST" style="display:block; margin-top: 5px;">
+                    <a href="<%= repo.html_url %>" class="repo-link">View Repository</a>
+                    <p>Owner: <%= repo.owner.login %></p>
+                    <button type="submit">Download as ZIP</button>
+                </form>
+            <% } %>
+        </li>
+    <% }); %>
+    </ul>
+<% } else { %>
+    <p>No repositories found</p>
+<% } %>
+
+<script src="/public/homescript.js"></script>
+</body>
+</html>

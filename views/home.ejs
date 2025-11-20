@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../public/homestyle.css">
+    <link rel="icon" type="image/x-icon" href="/public/favicon.png">
+    <title>Home Page</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1 id="profile">Welcome, <%= username || 'Guest' %> on RepoBase
+            </h1>
+            <form action="/logout" method="POST">
+                <button type="button" class="back-button" id="BackToHome">Home</button>
+                <button type="button" id="dashboard">Dashboard</button>
+                <button type="button" id="layout">Layout</button>
+                <button type="button" id="profiles">Profile</button>
+                <button type="button" id="search">Search</button>
+                <button type="button" id="users">Users</button>
+                <button type="submit" id="logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+    </main>
+    
+    <main>
+        <h2>Opinion</h2>
+        <div id="chat-container">
+            <form id="chat-form">
+                <textarea id="message-input" placeholder="Type your opinion..." required></textarea>
+                <button type="submit">Send</button>
+                <button type="reset" id="reset-button">Reset</button>
+            </form>
+            <div id="error-message" style="color: red;"></div>
+            <div id="messages"></div>
+        </div>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/public/homescript.js"></script>
+    <script src="/public/home.js"></script>
+</body>
+
+</html>
